@@ -12,11 +12,11 @@ import {
 import { Hero, EventOverview, Details } from "../../../components/Events";
 import MapDisplay from "../../../components/Location/MapDisplay";
 import Pricing from "../../../components/Events/pricing/Pricing";
-import { overviewDataMay24 } from "../../../../data/overview";
 import {
   summer2027Hero,
   summer2027Intro,
-  summer2027Details,
+  summer2027Overview,
+summer2027Details,
   summer2027DetailsImages,
   summer2027Plans,
   summer2027Practical,
@@ -191,7 +191,7 @@ const MtOlympusSummer2027 = () => {
       <EventOverview
         title="A retreat from us, for us."
         mainTitle="What to expect"
-        overviewData={overviewDataMay24}
+        overviewData={summer2027Overview}
       />
 
       {/* At a glance */}
