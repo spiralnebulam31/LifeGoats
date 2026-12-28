@@ -212,52 +212,50 @@
 
 .retreat-plans {
   @include retreat-content-width;
-  display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
+  gap: vars.space(4xl);
+}
+
+// Image on top on small screens; side by side from lg, image on the right
+// by default and on the left with the --image-left modifier.
+.retreat-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: vars.space(2xl);
 
   @include mix.respond-to(lg) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-direction: row-reverse;
+    align-items: flex-start;
   }
-}
 
-.retreat-plan {
-  @include retreat-card;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-
-  &--featured {
-    border: 3px solid vars.color(tertiary-dark);
-
+  &--image-left {
     @include mix.respond-to(lg) {
-      grid-column: 1 / -1;
       flex-direction: row;
     }
   }
 
   &__media {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-  }
+    width: 100%;
 
-  &--featured &__media {
     @include mix.respond-to(lg) {
-      width: 50%;
+      width: 45%;
       flex-shrink: 0;
-      aspect-ratio: auto;
     }
   }
 
   &__image {
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: vars.radius(2xl);
+    filter: vars.drop-shadow(xl);
   }
 
   &__body {
     flex: 1;
-    padding: vars.space(xl);
     text-align: left;
   }
 
@@ -272,14 +270,6 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-  }
-
-  &__badge {
-    padding: vars.space(3xs) vars.space(2xs);
-    border-radius: vars.radius(full);
-    background: vars.color(tertiary-light);
-    color: vars.color(earth);
-    font-size: vars.font-size(2xs);
   }
 
   &__title {
@@ -338,6 +328,20 @@
     font-family: vars.font(subtitle);
     font-size: vars.font-size(md);
     font-weight: 700;
+  }
+}
+
+// Same look as the pricing notes: ➤ markers, centred text.
+.retreat-notes {
+  @include retreat-content-width(720);
+  margin-top: vars.space(4xl);
+  color: vars.color(primary);
+  font-size: vars.font-size(md);
+  line-height: vars.line-height(relaxed);
+  text-align: center;
+
+  > li + li {
+    margin-top: vars.space(sm);
   }
 }
 

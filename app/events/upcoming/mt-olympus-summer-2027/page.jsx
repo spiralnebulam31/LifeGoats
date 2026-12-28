@@ -11,7 +11,7 @@ import {
 } from "../../../../motion/home-sections";
 import { Hero, EventOverview, Details } from "../../../components/Events";
 import MapDisplay from "../../../components/Location/MapDisplay";
-import Pricing from "../../../components/Events/pricing/Pricing";
+import AdditionalCostsCard from "../../../components/Events/pricing/AdditionalCostsCard";
 import {
   summer2027Hero,
   summer2027Intro,
@@ -19,6 +19,7 @@ import {
 summer2027Details,
   summer2027DetailsImages,
   summer2027Plans,
+  summer2027PlansOutro,
   summer2027Practical,
   summer2027Photos,
   summer2027Pricing,
@@ -51,9 +52,9 @@ const SectionHeader = ({ pretitle, title, id }) => (
   </div>
 );
 
-const PlanCard = ({ plan }) => (
+const PlanBlock = ({ plan, imageLeft }) => (
   <motion.article
-    className={`retreat-plan ${plan.featured ? "retreat-plan--featured" : ""}`}
+    className={`retreat-plan ${imageLeft ? "retreat-plan--image-left" : ""}`}
     aria-labelledby={`${plan.id}-title`}
     variants={fadeIn}
     initial="initial"
@@ -65,14 +66,11 @@ const PlanCard = ({ plan }) => (
         src={plan.image}
         alt={plan.imageAlt}
         className="retreat-plan__image"
-        sizes={plan.featured ? "(min-width: 1200px) 50vw, 100vw" : "(min-width: 900px) 45vw, 100vw"}
+        sizes="(min-width: 1200px) 45vw, 90vw"
       />
     </div>
     <div className="retreat-plan__body">
-      <p className="retreat-plan__label">
-        {plan.label}
-        {plan.featured && <span className="retreat-plan__badge">Main plan</span>}
-      </p>
+      <p className="retreat-plan__label">{plan.label}</p>
       <h3 id={`${plan.id}-title`} className="retreat-plan__title">{plan.title}</h3>
       <p className="retreat-plan__tagline">{plan.tagline}</p>
       <p className="retreat-plan__summary">{plan.summary}</p>
@@ -87,7 +85,7 @@ const PlanCard = ({ plan }) => (
 
       {plan.days && (
         <details className="retreat-plan__days">
-          <summary className="retreat-plan__days-toggle">See the day-by-day plan</summary>
+          <summary className="retreat-plan__days-toggle">See the day-by-day route</summary>
           {plan.days.map((day) => (
             <div key={day.title} className="retreat-plan__day">
               <h4 className="retreat-plan__day-title">{day.title}</h4>
@@ -110,13 +108,13 @@ SectionHeader.propTypes = {
   id: PropTypes.string.isRequired,
 };
 
-PlanCard.propTypes = {
+PlanBlock.propTypes = {
+  imageLeft: PropTypes.bool,
   plan: PropTypes.shape({
     id: PropTypes.string.isRequired,
     label: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,
     tagline: PropTypes.string.isRequired,
-    featured: PropTypes.bool,
     image: PropTypes.object.isRequired,
     imageAlt: PropTypes.string.isRequired,
     summary: PropTypes.string.isRequired,
@@ -206,16 +204,17 @@ const MtOlympusSummer2027 = () => {
 
       {/* Plans */}
       <section className="retreat" aria-labelledby="retreat-plans">
-        <SectionHeader pretitle="Choose your own pace" title="The plans" id="retreat-plans" />
-        <p className="retreat__lead">
-          Everyone is welcome to stay at the lower altitudes for the whole
-          retreat. The higher route is there for anyone who wants it.
-        </p>
+        <SectionHeader pretitle="5 to 7 days on the mountain" title="What we’ll do" id="retreat-plans" />
         <div className="retreat-plans">
-          {summer2027Plans.map((plan) => (
-            <PlanCard key={plan.id} plan={plan} />
+          {summer2027Plans.map((plan, index) => (
+            <PlanBlock key={plan.id} plan={plan} imageLeft={index % 2 === 1} />
           ))}
         </div>
+        <ul className="retreat-notes">
+          {summer2027PlansOutro.map((note) => (
+            <li key={note}>➤ {note}</li>
+          ))}
+        </ul>
       </section>
 
       {/* Practical information */}
@@ -254,13 +253,42 @@ const MtOlympusSummer2027 = () => {
         </div>
       </section>
 
-      {/* Pricing */}
-      <Pricing
-        pricingData={summer2027Pricing.tiers}
-        additionalTitle={summer2027Pricing.includedTitle}
-        additionalCosts={summer2027Pricing.included}
-        note={summer2027Pricing.note}
-      />
+      {/* Pricing: only the header and the list of what's included */}
+      <section className="pricing" aria-labelledby="pricing-title">
+        <div className="pricing__header">
+          <motion.p
+            className="pricing__pretitle"
+            variants={floatFromDownPreTitle}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+          >
+            Details about the
+          </motion.p>
+          <motion.h2
+            id="pricing-title"
+            className="pricing__title"
+            style={{ textShadow: "2px 2px 3px rgba(0,0,0, 0.3)" }}
+            variants={floatFromDownMainTitle}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+          >
+            Pricing
+          </motion.h2>
+        </div>
+        <motion.div
+          className="pricing__additional"
+          variants={fadeIn}
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+        >
+          {summer2027Pricing.included.map((item, index) => (
+            <AdditionalCostsCard key={item.description} index={index} {...item} />
+          ))}
+        </motion.div>
+      </section>
 
       {/* Photos */}
       <section className="retreat" aria-labelledby="retreat-photos">
