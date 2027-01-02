@@ -32,9 +32,9 @@ import restingBoots from "@/src/assets/events/mt-olympus-jun-2025.jpg";
 export const summer2027Hero = {
   image: heroImage,
   locationTitle: "Mount Olympus, Greece",
-  date: "August/September 2027",
-  p1: "A summer retreat in the great outdoors, filled with tranquility, yoga, beautiful landscapes and wholesome meals.",
-  p2: "",
+  date: "6-12 September 2027",
+  p1: "A rejuvenating retreat in the great outdoors.",
+  p2: "Tranquility, yoga, breathtaking views, wholesome meals",
 };
 
 export const summer2027Intro = {
@@ -102,7 +102,7 @@ export const summer2027Details = [
     name: "When",
     icon: durationIcon,
     alt: "",
-    text: "Aug/Sep 2027",
+    text: "6-12 Sept 2027",
   },
   {
     name: "Group",
