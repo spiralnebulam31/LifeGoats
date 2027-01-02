@@ -25,7 +25,7 @@ const Footer = () => {
             <span className="site-footer__copyright-symbol">
               ©
             </span>
-            2026{' '}
+            2027{' '}
             <Link href="/" className="site-footer__home-link">
               Life Goats
             </Link>
